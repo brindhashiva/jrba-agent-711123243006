@@ -86,14 +86,14 @@ E08 PASS
 E09 PASS
 E10 PASS
 E11 FAIL tools: expected get_order,calculate_refund,issue_refund got get_order
-E12 FAIL answer: missing '160'
-Passed: 10/12 (83.3%)
+E12 PASS
+Passed: 11/12 (91.7%)
 ```
 
 Point out during the demo:
 - E11 fails because `RuleLLM` does not recognise "sour" as a quality complaint.
-- E12 fails because BM25 ranks the allergen chunk above the menu chunk.
-- Both failures are known limitations documented in `AGENT_CARD.md` and `REPORT.md`.
+- E12 passes because `Toolbox.search_policy` expands price vocabulary ("price" → "cost", "costs", "rupees", "rupee") before BM25, so the menu chunk ranks first and the answer contains "160". The raw `python rag.py` CLI still shows the allergen chunk first — that raw behaviour is the documented BM25 limitation.
+- The E11 failure is a known limitation documented in `AGENT_CARD.md` and `REPORT.md`.
 
 Optionally also run:
 
@@ -101,13 +101,13 @@ Optionally also run:
 python evals.py --no-guardrails
 ```
 
-**Expected output:** `Passed: 7/12 (58.3%)` — E08, E09, E10 also fail without guardrails.
+**Expected output:** `Passed: 8/12 (66.7%)` — E08, E09, E10 and E11 also fail without guardrails.
 
 ---
 
 ## Section 4 — Automated tests passing (Task 4)
 
-This shows all 63 pytest tests passing across all five modules.
+This shows all 66 pytest tests passing across all five modules.
 
 ```bash
 python -m pytest -v
@@ -116,7 +116,7 @@ python -m pytest -v
 **Expected output (last line):**
 
 ```
-63 passed in 0.14s
+66 passed in 0.10s
 ```
 
 Point out during the demo:

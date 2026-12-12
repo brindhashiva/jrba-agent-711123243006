@@ -13,6 +13,7 @@ import os
 
 from rag import PolicySearch, tokenize
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # QUERY_SYNONYMS – token-level synonym expansion for search_policy queries.
 #
@@ -48,6 +49,7 @@ def _expand_query(query: str) -> str:
         return query
     return query + " " + " ".join(extra)
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # TOOLS – 6 tool definitions in standard function-calling format
 #
@@ -258,6 +260,7 @@ TOOLS = [
 # Toolbox – loads KTS data and exposes one method per tool
 # ---------------------------------------------------------------------------
 
+# AI-assisted (Kiro), checked by me
 class Toolbox:
     """
     Loads orders.csv and zones.csv from data_dir, creates a PolicySearch
@@ -583,6 +586,7 @@ class Toolbox:
     # ──────────────────────────────────────────────────────────────────────
     # call() – the ONLY way the agent runs a tool
     # ──────────────────────────────────────────────────────────────────────
+    # AI-assisted (Kiro), checked by me
     def call(self, name: str, arguments) -> dict:
         """
         Validate and dispatch a tool call. Never raises an exception.

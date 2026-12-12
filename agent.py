@@ -20,6 +20,7 @@ from tools import TOOLS, Toolbox
 # SYSTEM_PROMPT
 # Names KTS, requires facts from tools only, states refund approval rule.
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 SYSTEM_PROMPT = """\
 You are a customer support agent for Kurinji Tiffin Service (KTS), a South \
 Indian home-food delivery business in Coimbatore.
@@ -46,6 +47,7 @@ FALLBACK = "Sorry, I could not finish this. A support agent will contact you on 
 # ---------------------------------------------------------------------------
 # Agent
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 class Agent:
     """
     Manages a single customer conversation: memory, the tool-calling loop,
@@ -127,6 +129,7 @@ class Agent:
     # ──────────────────────────────────────────────────────────────────────
     # ask(question) – one conversational turn
     # ──────────────────────────────────────────────────────────────────────
+    # AI-assisted (Kiro), checked by me
     def ask(self, question: str) -> dict:
         """
         Process one customer question and return a result dict with keys:
@@ -301,6 +304,7 @@ class Agent:
     # ──────────────────────────────────────────────────────────────────────
     # save_trace – write self.trace to a JSON Lines file
     # ──────────────────────────────────────────────────────────────────────
+    # AI-assisted (Kiro), checked by me
     def save_trace(self, path: str = "out/trace.jsonl") -> None:
         """
         Write every event in self.trace to a JSON Lines file.
@@ -328,6 +332,7 @@ class Agent:
 # ---------------------------------------------------------------------------
 # main() – CLI entry point
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 def main(argv=None):
     """
     Command-line interface for the KTS support agent.

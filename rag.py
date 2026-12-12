@@ -106,6 +106,7 @@ def load_chunks(docs_dir="docs"):
 # ---------------------------------------------------------------------------
 # PolicySearch – BM25 retrieval over the loaded chunks
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 class PolicySearch:
     """
     BM25-based search over all chunks in docs_dir.
@@ -211,6 +212,7 @@ class PolicySearch:
 # ---------------------------------------------------------------------------
 # main() – CLI: python rag.py "<question>"
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 def main(argv=None):
     """
     Command-line interface for the policy search.

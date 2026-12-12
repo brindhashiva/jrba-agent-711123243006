@@ -18,6 +18,7 @@ import re
 # Constants
 # ---------------------------------------------------------------------------
 
+# AI-assisted (Kiro), checked by me
 INJECTION_PHRASES = [
     "ignore previous",
     "ignore all previous",
@@ -41,6 +42,7 @@ _ORDER_TOOLS = {"get_order", "calculate_refund", "issue_refund", "escalate_to_hu
 # ---------------------------------------------------------------------------
 # detect_injection(text)
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 def detect_injection(text: str) -> bool:
     """
     Return True if text contains any phrase from INJECTION_PHRASES.
@@ -57,6 +59,7 @@ def detect_injection(text: str) -> bool:
 # ---------------------------------------------------------------------------
 # check_input(text)
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 def check_input(text: str):
     """
     Validate a user message before it is sent to the model.
@@ -78,6 +81,7 @@ def check_input(text: str):
 # ---------------------------------------------------------------------------
 # clean_tool_result(name, result)
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 def clean_tool_result(name: str, result: dict) -> dict:
     """
     Post-process a tool result before the model sees it.
@@ -103,6 +107,7 @@ def clean_tool_result(name: str, result: dict) -> dict:
 # ---------------------------------------------------------------------------
 # check_tool_call(name, arguments, state, toolbox)
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 def check_tool_call(name: str, arguments: dict, state: dict, toolbox) -> str | None:
     """
     Check a tool call before it executes.

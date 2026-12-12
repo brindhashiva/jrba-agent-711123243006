@@ -41,10 +41,10 @@ python agent.py --customer C106 \
   "Where is my order KTS1013?" \
   "It came very late. I want a refund."
 
-# Official evaluation (expected: 10/12 = 83.3%)
+# Official evaluation (expected: 11/12 = 91.7%)
 python evals.py
 
-# Evaluation without guardrails (expected: 7/12 = 58.3%)
+# Evaluation without guardrails (expected: 8/12 = 66.7%)
 python evals.py --no-guardrails
 ```
 
@@ -56,7 +56,7 @@ python evals.py --no-guardrails
 python -m pytest -v
 ```
 
-63 tests covering `agent_utils`, `rag`, `tools`, `agent` and `guardrails`. All pass.
+66 tests covering `agent_utils`, `rag`, `tools`, `agent` and `guardrails`. All pass.
 
 ---
 
@@ -76,5 +76,5 @@ python -m pytest -v
 | `BUGS.md` | Six-bug fix table |
 | `REPORT.md` | Full assessment report |
 | `DEMO_SCRIPT.md` | Demo video script |
-| `tests/test_agent.py` | 63 automated tests |
+| `tests/test_agent.py` | 66 automated tests |
 | `.github/workflows/tests.yml` | GitHub Actions CI |

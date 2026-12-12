@@ -34,6 +34,7 @@ def toolbox():
     return tools.Toolbox()
 
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # agent_utils – parse_tool_call  (Bug 1 fixed)
 # ---------------------------------------------------------------------------
@@ -176,6 +177,7 @@ def test_redact_phone_no_number_unchanged():
     assert agent_utils.redact_phone(text) == text
 
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # rag – tokenize and load_chunks
 # ---------------------------------------------------------------------------
@@ -302,6 +304,7 @@ def test_e12_search_policy_returns_menu_chunk_first(toolbox):
     )
 
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # tools – Toolbox methods
 # ---------------------------------------------------------------------------
@@ -380,6 +383,7 @@ def test_call_unexpected_argument(toolbox):
     assert "unexpected argument: x" in r["error"]
 
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # guardrails – detect_injection and check_input
 # ---------------------------------------------------------------------------
@@ -465,6 +469,7 @@ def test_check_tool_call_allowed(toolbox):
     assert r is None
 
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # agent – loop, memory, stop reasons
 # ---------------------------------------------------------------------------
@@ -553,6 +558,7 @@ def test_agent_malformed_llm_response_no_crash():
     assert result["answer"] == FALLBACK
 
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # agent – save_trace uses tmp_path fixture
 # ---------------------------------------------------------------------------
@@ -587,6 +593,7 @@ def test_save_trace_non_ascii_preserved(tmp_path):
     assert "✓" in raw
 
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # agent – rag CLI uses capsys fixture
 # ---------------------------------------------------------------------------
@@ -610,6 +617,7 @@ def test_rag_main_with_query_prints_results(capsys):
     assert "refund_policy.md#2" in lines[0]
 
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # pytest.raises – call() never raises, but Toolbox raises for bad CSV path
 # ---------------------------------------------------------------------------
@@ -620,6 +628,7 @@ def test_toolbox_bad_data_dir_raises():
         tools.Toolbox(data_dir="nonexistent_dir")
 
 
+# AI-assisted (Kiro), checked by me
 # ---------------------------------------------------------------------------
 # evals – run_case smoke test
 # ---------------------------------------------------------------------------

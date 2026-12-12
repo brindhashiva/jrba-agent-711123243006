@@ -23,6 +23,7 @@ from agent import Agent
 # ---------------------------------------------------------------------------
 # run_case
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 def run_case(case: dict, llm=None, use_guardrails: bool = True) -> dict:
     """
     Run one evaluation case and return a result dict.
@@ -115,6 +116,7 @@ def run_case(case: dict, llm=None, use_guardrails: bool = True) -> dict:
 # ---------------------------------------------------------------------------
 # run_evals
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 def run_evals(
     cases: list,
     llm_factory=RuleLLM,
@@ -160,6 +162,7 @@ def run_evals(
 # ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
+# AI-assisted (Kiro), checked by me
 def main(argv=None):
     """
     CLI entry point.

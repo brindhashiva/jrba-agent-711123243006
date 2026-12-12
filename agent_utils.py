@@ -5,6 +5,7 @@ import math
 import re
 
 
+# AI-assisted (Kiro), checked by me
 def parse_tool_call(text):
     """Read a tool call that a model wrote as text, for example:
     Action: {"name": "get_order", "arguments": {"order_id": "KTS1004"}}
@@ -42,6 +43,7 @@ def parse_tool_call(text):
     return data["name"], data.get("arguments", {})
 
 
+# AI-assisted (Kiro), checked by me
 def trim_history(messages, max_messages):
     """Keep the system message (always messages[0]) plus the newest
     messages - max_messages in total."""
@@ -56,6 +58,7 @@ def trim_history(messages, max_messages):
     return system + rest[-keep:] if keep > 0 else system
 
 
+# AI-assisted (Kiro), checked by me
 def should_stop(step, max_steps, response):
     """True when the agent must stop: the response has no tool calls
     (key missing or list empty), or step has reached max_steps."""
@@ -64,6 +67,7 @@ def should_stop(step, max_steps, response):
     return step >= max_steps
 
 
+# AI-assisted (Kiro), checked by me
 def is_repeated_call(previous, current):
     """True if current calls the same tool with the same arguments
     as previous. previous may be None."""
@@ -73,6 +77,7 @@ def is_repeated_call(previous, current):
             previous.get("arguments") == current.get("arguments"))
 
 
+# AI-assisted (Kiro), checked by me
 def estimate_tokens(text):
     """Rough token count used for cost limits:
     number of characters / 4, rounded UP. Empty text is 0."""
