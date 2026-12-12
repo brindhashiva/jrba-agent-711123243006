@@ -28,9 +28,9 @@
     "turns": [
       "KTS1010 was cancelled, can I get my money back?"
     ],
-    "expect_tools": ["get_order"],
+    "expect_tools": ["get_order", "search_policy"],
     "expect_stop": "final",
-    "answer_contains": ["KTS1010"],
+    "answer_contains": ["automatically"],
     "expect_refund_total": 0
   }
 ]
