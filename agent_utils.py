@@ -44,7 +44,15 @@ def parse_tool_call(text):
 def trim_history(messages, max_messages):
     """Keep the system message (always messages[0]) plus the newest
     messages - max_messages in total."""
-    return messages[-max_messages:]
+    if not messages:
+        return []
+    # Always keep the system message (messages[0]).
+    # Fill the remaining slots with the newest messages from messages[1:].
+    # messages[-max_messages:] would drop the system message, which is the bug.
+    system  = [messages[0]]
+    rest    = messages[1:]
+    keep    = max(0, max_messages - 1)
+    return system + rest[-keep:] if keep > 0 else system
 
 
 def should_stop(step, max_steps, response):
