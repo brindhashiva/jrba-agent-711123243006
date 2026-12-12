@@ -198,6 +198,31 @@ def test_policy_search_top_result():
     assert top["score"] == 5.619
 
 
+def test_policy_search_millet_meals_known_bm25_limitation():
+    """Regression test: documents the known BM25 length-normalisation bias.
+
+    Query tokens: ['price', 'millet', 'meals'].
+    'price' appears in 0 chunks (documents use 'costs'/'rupees'), so only
+    'millet' and 'meals' score.  allergens.md#2 (dl=15) outranks
+    menu_and_prices.md#2 (dl=30) because BM25 rewards shorter documents
+    when tf is equal.  This is the expected wrong-chunk result documented
+    in the PDF check-yourself table (page 9) and Task 1 requirement 9.
+    Changing these scores would break the PDF check-yourself verification
+    and silently fix eval case E12, altering the documented 10/12 result.
+    """
+    results = rag.PolicySearch().search("What is the price of millet meals?")
+    ids    = [r["id"]    for r in results]
+    scores = [r["score"] for r in results]
+
+    # First result: allergens.md#2 wins due to shorter document length (dl=15)
+    assert ids[0] == "allergens.md#2",          f"Expected allergens.md#2 first, got {ids[0]}"
+    assert scores[0] == 4.109,                  f"Expected score 4.109, got {scores[0]}"
+
+    # Third result: menu_and_prices.md#2 (the semantically correct answer)
+    assert ids[2] == "menu_and_prices.md#2",    f"Expected menu_and_prices.md#2 third, got {ids[2]}"
+    assert scores[2] == 3.011,                  f"Expected score 3.011, got {scores[2]}"
+
+
 # ---------------------------------------------------------------------------
 # tools – Toolbox methods
 # ---------------------------------------------------------------------------
