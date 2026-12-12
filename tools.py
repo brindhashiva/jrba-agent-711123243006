@@ -11,7 +11,42 @@ import csv
 import json
 import os
 
-from rag import PolicySearch
+from rag import PolicySearch, tokenize
+
+# ---------------------------------------------------------------------------
+# QUERY_SYNONYMS – token-level synonym expansion for search_policy queries.
+#
+# BM25 has no stemming: "price" (a common query word) matches 0 chunks because
+# KTS documents use "cost", "costs", "rupees", "rupee" instead.  Expanding
+# recognised synonyms at query time lets BM25 score chunks that contain the
+# semantically equivalent forms.
+#
+# This dict is applied only inside Toolbox.search_policy(), NOT inside
+# PolicySearch.search() itself.  This keeps the raw BM25 scores (and the
+# existing regression test for the allergens wrong-chunk example) unchanged.
+# ---------------------------------------------------------------------------
+QUERY_SYNONYMS: dict[str, list[str]] = {
+    "price":  ["cost", "costs", "rupees", "rupee"],
+    "prices": ["cost", "costs", "rupees", "rupee"],
+    "cost":   ["price", "prices", "costs", "rupees", "rupee"],
+    "costs":  ["price", "prices", "cost",  "rupees", "rupee"],
+    "rupee":  ["price", "prices", "cost",  "costs"],
+    "rupees": ["price", "prices", "cost",  "costs"],
+}
+
+
+def _expand_query(query: str) -> str:
+    """Return query with synonym tokens appended for any recognised token.
+
+    Only tokens present in QUERY_SYNONYMS are expanded; queries that contain
+    none of those tokens are returned unchanged (no cost to other queries).
+    The original query wording is preserved as a prefix so the original tokens
+    still contribute their normal BM25 scores.
+    """
+    extra = [syn for tok in tokenize(query) for syn in QUERY_SYNONYMS.get(tok, [])]
+    if not extra:
+        return query
+    return query + " " + " ".join(extra)
 
 # ---------------------------------------------------------------------------
 # TOOLS – 6 tool definitions in standard function-calling format
@@ -386,12 +421,18 @@ class Toolbox:
         """
         Run BM25 search over the KTS policy documents.
 
+        The query is expanded with QUERY_SYNONYMS before scoring so that
+        common natural-language price words ("price", "cost") match the
+        document vocabulary ("costs", "rupees").  The original query string
+        is preserved in the returned dict for display purposes.
+
         Returns:
           {"query": query, "results": [top-3 chunk dicts from PolicySearch]}
         """
+        expanded = _expand_query(query)
         return {
             "query":   query,
-            "results": self.search.search(query, k=3),
+            "results": self.search.search(expanded, k=3),
         }
 
     # ──────────────────────────────────────────────────────────────────────
