@@ -10,10 +10,34 @@ def parse_tool_call(text):
     (it may be inside ```json fences).
     Return (name, arguments), or None if the text has no JSON object."""
     start = text.find("{")
-    end = text.find("}")
-    if start == -1 or end == -1:
+    if start == -1:
         return None
-    data = json.loads(text[start:end + 1])
+
+    # Walk forward from start, tracking brace depth to find the matching
+    # closing brace.  text.find("}") would stop at the FIRST "}", which
+    # is wrong for nested objects like {"arguments": {"order_id": "KTS1004"}}.
+    depth = 0
+    end = -1
+    for i in range(start, len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                end = i
+                break
+
+    if end == -1:
+        return None
+
+    try:
+        data = json.loads(text[start:end + 1])
+    except (json.JSONDecodeError, ValueError):
+        return None
+
+    if "name" not in data:
+        return None
+
     return data["name"], data.get("arguments", {})
 
 
